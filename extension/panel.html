@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Descarga</title>
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="14" height="13" rx="3"/><path d="M16.5 10.2 21.5 7v10l-5-3.2"/></symbol>
+    <symbol id="i-audio" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></symbol>
+    <symbol id="i-texto" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6M9 9h2"/></symbol>
+    <symbol id="i-carpeta" viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h3.6l2 2.2h7.4A2.5 2.5 0 0 1 21 9.7v7.8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/></symbol>
+    <symbol id="i-pausa" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+    <symbol id="i-reintentar" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4h-4"/></symbol>
+    <symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+    <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M12 4v12M7 11.5l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-aviso" viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4.5M12 17v.2"/></symbol>
+  </defs>
+</svg>
+
+<header class="cabecera">
+  <div class="titulo">
+    <h1>Descarga</h1>
+    <span class="pildora" id="motor" data-e="arrancando"><i></i><span>Arrancando</span></span>
+  </div>
+  <div class="segmentos" role="tablist" id="pestanas">
+    <button type="button" role="tab" data-v="descargar" aria-selected="true">Descargar</button>
+    <button type="button" role="tab" data-v="historial">Historial</button>
+    <button type="button" role="tab" data-v="ajustes">Ajustes</button>
+  </div>
+</header>
+
+<main>
+
+  <!-- Motor sin registrar: pasa una sola vez -->
+  <section class="tarjeta aviso" id="sinMotor" hidden>
+    <svg class="ico grande"><use href="#i-aviso"/></svg>
+    <h2>Falta activar el motor</h2>
+    <p>Se hace una sola vez. Después Chrome lo abre y lo cierra solo, sin ventanas.</p>
+    <ol>
+      <li>Abre la carpeta <b>Descarga\extension\host</b>.</li>
+      <li>Clic derecho en <b>instalar.ps1</b> → <b>Ejecutar con PowerShell</b>.</li>
+      <li>Vuelve aquí y pulsa <b>Reintentar</b>.</li>
+    </ol>
+    <p class="nota" id="sinMotorError"></p>
+    <button class="boton" type="button" id="btnReintentarMotor">Reintentar</button>
+  </section>
+
+  <!-- ============================== DESCARGAR -->
+  <section class="vista" data-v="descargar">
+
+    <div class="tarjeta pestana" id="pestana">
+      <img id="pFav" alt="" width="20" height="20">
+      <div class="pTexto">
+        <b id="pTitulo">Esta pestaña</b>
+        <small id="pHost"></small>
+      </div>
+    </div>
+
+    <div class="tipos" role="radiogroup" aria-label="Qué descargar" id="tipos">
+      <button type="button" role="radio" data-v="video"><svg class="ico"><use href="#i-video"/></svg><span>Vídeo</span></button>
+      <button type="button" role="radio" data-v="audio"><svg class="ico"><use href="#i-audio"/></svg><span>Audio</span></button>
+      <button type="button" role="radio" data-v="texto"><svg class="ico"><use href="#i-texto"/></svg><span>Texto</span></button>
+    </div>
+
+    <button class="boton grande" type="button" id="btnDescargar"><svg class="ico"><use href="#i-flecha"/></svg><span id="btnDescargarTxt">Descargar vídeo</span></button>
+
+    <div class="grupo">
+      <label class="fila solo-video"><span>Calidad</span>
+        <select data-key="quality"><option value="best">Máxima</option><option value="2160">4K</option><option value="1440">1440p</option><option value="1080">1080p</option><option value="720">720p</option><option value="480">480p</option></select></label>
+      <label class="fila solo-video"><span>Formato</span>
+        <select data-key="container"><option value="mp4">MP4 · compatible</option><option value="mkv">MKV · sin recodificar</option></select></label>
+      <label class="fila solo-audio"><span>Formato</span>
+        <select data-key="format"><option value="mp3">MP3</option><option value="m4a">M4A</option><option value="opus">Opus</option><option value="flac">FLAC</option><option value="wav">WAV</option><option value="original">Original</option></select></label>
+      <label class="fila solo-texto"><span>Idioma preferido</span>
+        <select data-key="subLang"><option value="orig">El del vídeo</option><option value="es">Español</option><option value="en">Inglés</option></select></label>
+      <button class="fila enlace" type="button" id="filaDestino">
+        <span>Guardar en</span>
+        <span class="valor"><svg class="ico peque"><use href="#i-carpeta"/></svg><span id="destino">—</span><svg class="ico peque gris"><use href="#i-chevron"/></svg></span>
+      </button>
+    </div>
+
+    <details class="grupo mas">
+      <summary class="fila"><span>Más opciones</span><svg class="ico peque gris giro"><use href="#i-chevron"/></svg></summary>
+      <div class="fila recorte solo-media"><span>Recortar</span>
+        <span class="valor"><input id="clipDesde" placeholder="0:30" inputmode="numeric" aria-label="Desde"><span class="gris">a</span><input id="clipHasta" placeholder="1:45" inputmode="numeric" aria-label="Hasta"></span></div>
+      <label class="fila solo-video"><span>Subtítulos incrustados</span><input type="checkbox" class="interruptor" data-key="subs"></label>
+      <label class="fila solo-media"><span>Quitar patrocinios</span><input type="checkbox" class="interruptor" data-key="sponsor"></label>
+    </details>
+
+    <details class="grupo pegar">
+      <summary class="fila"><span>Pegar otros enlaces</span><svg class="ico peque gris giro"><use href="#i-chevron"/></svg></summary>
+      <div class="pegarCaja">
+        <textarea id="enlaces" aria-label="Enlaces a descargar" rows="3" spellcheck="false" placeholder="Uno o varios enlaces, playlists o canales"></textarea>
+        <button class="boton secundario" type="button" id="btnEnlaces">Añadir a la cola</button>
+      </div>
+    </details>
+
+    <div class="encabezado">
+      <h3>Descargas <span class="gris" id="resumen" role="status"></span></h3>
+      <span class="acciones">
+        <button type="button" class="texto-btn" id="btnPausarTodo">Pausar</button>
+        <button type="button" class="texto-btn" id="btnLimpiar">Limpiar</button>
+      </span>
+    </div>
+    <ul class="lista" id="cola" aria-label="Descargas"></ul>
+    <p class="vacio" id="colaVacia">Nada en marcha. Abre un vídeo y pulsa Descargar,<br>o clic derecho en cualquier enlace.</p>
+  </section>
+
+  <!-- ============================== HISTORIAL -->
+  <section class="vista" data-v="historial" hidden>
+    <label class="buscador"><svg class="ico peque gris"><use href="#i-lupa"/></svg><input id="histQ" type="search" placeholder="Buscar" aria-label="Buscar en el historial" spellcheck="false"></label>
+    <div class="segmentos peque" id="histFiltro">
+      <button type="button" data-v="" aria-selected="true">Todo</button>
+      <button type="button" data-v="video">Vídeos</button>
+      <button type="button" data-v="audio">Audios</button>
+      <button type="button" data-v="texto">Textos</button>
+    </div>
+    <ul class="lista" id="histLista"></ul>
+    <p class="vacio" id="histVacio">Lo que descargues aparecerá aquí.</p>
+    <div class="pie"><button type="button" class="texto-btn rojo" id="btnVaciar">Vaciar historial</button></div>
+  </section>
+
+  <!-- ============================== AJUSTES -->
+  <section class="vista" data-v="ajustes" hidden>
+    <h3 class="seccion">Carpetas de salida</h3>
+    <div class="grupo" id="carpetas"></div>
+    <p class="pie-nota">Cada tipo se guarda en su carpeta. Elige una con el selector de Windows, escribe la ruta o reutiliza una reciente.</p>
+
+    <h3 class="seccion">Descargas</h3>
+    <div class="grupo">
+      <label class="fila"><span>A la vez</span>
+        <select data-key="parallel"><option value="auto">Automático</option><option value="2">2</option><option value="4">4</option><option value="8">8</option><option value="16">16</option><option value="inf">Sin límite</option></select></label>
+      <label class="fila"><span>Límite de velocidad</span>
+        <select data-key="rateLimit"><option value="">Ninguno</option><option value="1M">1 MB/s</option><option value="5M">5 MB/s</option><option value="10M">10 MB/s</option></select></label>
+      <label class="fila"><span>No repetir lo ya descargado</span><input type="checkbox" class="interruptor" data-key="dedupe"></label>
+      <label class="fila"><span>Turbo (aria2c)</span><input type="checkbox" class="interruptor" data-key="useAria2"></label>
+    </div>
+
+    <h3 class="seccion">Motor</h3>
+    <div class="grupo" id="herramientas"></div>
+    <div class="grupo">
+      <label class="fila"><span>Actualizar yt-dlp solo</span><input type="checkbox" class="interruptor" data-key="autoUpdate"></label>
+      <button class="fila enlace azul" type="button" id="btnActualizar"><span>Buscar actualización</span></button>
+    </div>
+    <p class="pie-nota">El motor arranca con Chrome y se cierra con él. Si cierras Chrome con descargas en marcha, terminan antes de salir.<br>Atajos: Alt+Shift+D abre el panel · V vídeo · A audio · T texto.</p>
+  </section>
+</main>
+
+<!-- Reproductor: hoja que sube desde abajo. Escape o clic fuera la cierran. -->
+<dialog class="hoja" id="hoja" aria-labelledby="hojaTitulo">
+  <div class="hojaCaja">
+    <div class="hojaCab">
+      <div class="hojaTexto"><b id="hojaTitulo"></b><small id="hojaSub"></small></div>
+      <button type="button" class="circulo" id="hojaCerrar" title="Cerrar" aria-label="Cerrar"><svg class="ico"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="escena" id="escena"></div>
+    <p class="hojaAviso" id="hojaAviso" hidden><svg class="ico peque"><use href="#i-aviso"/></svg><span></span></p>
+    <div class="hojaAcciones">
+      <button type="button" class="boton" data-h="copiar" hidden>Copiar texto</button>
+      <button type="button" class="boton secundario" data-h="sistema">Abrir con el reproductor</button>
+      <button type="button" class="boton secundario" data-h="carpeta"><svg class="ico peque"><use href="#i-carpeta"/></svg>Mostrar en la carpeta</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" popover="manual"></div>
+<script src="panel.js"></script>
+</body>
+</html>

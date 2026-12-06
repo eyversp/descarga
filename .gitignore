@@ -1,0 +1,8 @@
+node_modules/
+*.part
+*.tmp
+.claude/
+bin/
+extension/host/talaria-host.bat
+extension/host/com.eyverqt.talaria.json
+*.danado-*

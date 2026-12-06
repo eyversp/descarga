@@ -1,0 +1,69 @@
+{
+  "manifest_version": 3,
+  "name": "Descarga",
+  "short_name": "Descarga",
+  "version": "2.1.0",
+  "description": "Descarga vídeo, audio o la transcripción de la pestaña en la que estás. Vive en el navegador: sin ventanas ni consola.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAyhp+3uaPnQYQ8z0x2LiKZ/pu7daj+abmXSMe5ZV1yiLQpT/EyHu+RS9tEUpDmdODw4VVWxITAXWcElsaH5MwgUMlIVAuCCrAGXwns5o3Lgw9FExdKPTqHUv5lEYZImqR8y+Ohf1Hu46YYZoQcq0PmbsDiVMOcwWOiQi2DbA9N4T/XOF48JNJ2IRq0NTFHX3QsaOFmjob2bXno3gbl9VRhYUhybIZ9k4J262GVQIiIIVk9MmCeYWiuHhg5xHjQQN4HF4vc4uFsQztBOAzDsI7pjhvXOGjAEKiQUAdROBK0ChiRO5/D0v+WbBokPJfPDCz43Jnuinl6Z0MC0dZiC3toQIDAQAB",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "sidePanel",
+    "nativeMessaging",
+    "contextMenus",
+    "cookies",
+    "tabs",
+    "notifications",
+    "storage",
+    "alarms"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:5241/*",
+    "*://*.instagram.com/*",
+    "*://*.tiktok.com/*",
+    "*://*.x.com/*",
+    "*://*.twitter.com/*",
+    "*://*.facebook.com/*",
+    "*://*.threads.net/*",
+    "*://*.youtube.com/*",
+    "*://*.vimeo.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "panel.html"
+  },
+  "action": {
+    "default_title": "Descarga",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    }
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": { "default": "Alt+Shift+D" },
+      "description": "Abrir Descarga"
+    },
+    "bajar-video": {
+      "suggested_key": { "default": "Alt+Shift+V" },
+      "description": "Descargar el vídeo de esta pestaña"
+    },
+    "bajar-audio": {
+      "suggested_key": { "default": "Alt+Shift+A" },
+      "description": "Descargar el audio de esta pestaña"
+    },
+    "bajar-texto": {
+      "suggested_key": { "default": "Alt+Shift+T" },
+      "description": "Transcribir el vídeo de esta pestaña"
+    }
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  }
+}

@@ -1,0 +1,22 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package
+        run: |
+          v="${{ github.ref_name }}"
+          zip -r "$GITHUB_WORKSPACE/descarga-$v-chrome.zip" extension server public LICENSE -x "*.md" "*/__pycache__/*" "extension/host/talaria-host.bat" "extension/host/com.eyverqt.talaria.json"
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: descarga-*-chrome.zip
+          generate_release_notes: true

@@ -1,0 +1,147 @@
+/* ==========================================================================
+   eyverqt.css — versión HIG (Apple Human Interface Guidelines)
+   Misma API de clases que el estilo editorial anterior (header, nav, row,
+   stats, btn, field, ghost, bar…), pero con texto del sistema, color de
+   sistema de la app, controles de 44 px, claro/oscuro y movimiento con nombre.
+   Requiere hig.css cargado antes.
+   ========================================================================== */
+
+:root {
+  --ink: var(--hig-label);
+  --logo: var(--hig-label);
+  --accent: var(--hig-accent);
+  --muted: var(--hig-label-2);
+  --panel: var(--hig-bg-2);
+  --line: var(--hig-separator);
+  --bg: var(--hig-bg-2);
+  --mono: var(--hig-font);
+  --display: var(--hig-font-display);
+  --ease: var(--hig-ease-inout);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--hig-bg-2); color: var(--hig-label);
+  font: 400 15px/1.45 var(--hig-font); letter-spacing: -0.012em;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--hig-accent-tint); }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; cursor: pointer; letter-spacing: inherit; }
+:focus-visible { outline: 3px solid color-mix(in srgb, var(--hig-accent) 55%, transparent); outline-offset: 2px; border-radius: 6px; }
+.up { text-transform: none; }
+.muted { color: var(--hig-label-2); }
+.red { color: var(--hig-accent); }
+
+/* Titular / logo: SF Display en negrita, sin mayúsculas forzadas */
+.logo, .display {
+  font-family: var(--hig-font-display); font-weight: 700;
+  line-height: 1.05; letter-spacing: -0.02em; color: var(--hig-label);
+}
+.logo { font-size: 24px; display: inline-flex; align-items: baseline; gap: 8px; }
+.logo > span, .logo .tagline { font: 400 15px var(--hig-font); color: var(--hig-label-2); letter-spacing: -0.01em; }
+
+/* Cabecera: marca a la izquierda, meta a la derecha, sobre material translúcido */
+.header {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding-bottom: 14px; border-bottom: 1px solid var(--hig-separator);
+}
+.meta { display: flex; gap: 14px; align-items: center; color: var(--hig-label-2); font-size: 13px; }
+
+/* Navegación: control segmentado */
+.nav { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; border-radius: var(--hig-r-pill); background: var(--hig-glass); background-image: var(--hig-glass-spec); -webkit-backdrop-filter: var(--hig-glass-filter); backdrop-filter: var(--hig-glass-filter); box-shadow: inset 0 1px 0 var(--hig-glass-rim), inset 0 0 0 0.5px var(--hig-glass-edge), 0 6px 20px -10px var(--hig-glass-drop); }
+.nav a, .nav button {
+  min-height: 34px; padding: 0 16px; display: inline-flex; align-items: center; border-radius: var(--hig-r-pill);
+  font-size: 14px; font-weight: 500; color: var(--hig-label);
+  transition: background-color var(--hig-dur-pop) var(--hig-ease-out), box-shadow var(--hig-dur-pop) var(--hig-ease-out);
+}
+.nav .is-active, .nav [aria-current='page'] { background: var(--hig-fill); color: var(--hig-accent); font-weight: 600; }
+.hot { color: var(--hig-accent); font-weight: 600; }
+.dot::before, .hot::before {
+  content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--hig-accent); margin-right: 7px; vertical-align: 1px;
+}
+
+/* Fila desplegable: celda de lista agrupada */
+.row {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  min-height: 52px; padding: 12px 16px; font-weight: 600; text-align: left; line-height: 1.25;
+  background: var(--hig-bg-3); border-radius: var(--hig-r-md);
+  transition: background-color var(--hig-dur-press) ease;
+}
+.row .tag { text-align: right; color: var(--hig-label-2); font-weight: 400; font-size: 14px; }
+.row[aria-expanded="true"] .title, .row.is-on .title { color: var(--hig-accent); }
+.row:active { background: var(--hig-fill-2); }
+@media (hover: hover) and (pointer: fine) { .row:hover { background: color-mix(in srgb, var(--hig-bg-3) 92%, var(--hig-label)); } }
+
+/* Panel que se abre con grid-template-rows (receta de expansores) */
+.panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--hig-dur-move) var(--hig-ease-inout); }
+.panel > .inner { overflow: hidden; min-height: 0; }
+.open > .panel, .panel.open { grid-template-rows: 1fr; }
+
+/* Cifras: tarjetas con números grandes en SF */
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.stats > div { padding: 16px; background: var(--hig-bg-3); border-radius: var(--hig-r-lg); color: var(--hig-label-2); font-size: 13px; box-shadow: var(--hig-shadow-1); }
+.stats b {
+  display: block; font-family: var(--hig-font-display); font-weight: 700;
+  font-size: 34px; line-height: 1.05; letter-spacing: -0.02em; color: var(--hig-label); margin-bottom: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Lista agrupada */
+.list { list-style: none; background: var(--hig-bg-3); border-radius: var(--hig-r-md); overflow: hidden; }
+.list > li { position: relative; }
+.list > li + li::before { content: ""; position: absolute; top: 0; left: 16px; right: 0; border-top: 1px solid var(--hig-separator); }
+
+/* Chips: insignias */
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips span { background: var(--hig-fill-2); color: var(--hig-label-2); border-radius: var(--hig-r-pill); padding: 3px 10px; font-size: 12px; font-weight: 600; }
+
+/* Enlaces */
+.links { display: flex; flex-wrap: wrap; gap: 8px 20px; font-weight: 500; }
+.links a, .link { color: var(--hig-accent); }
+@media (hover: hover) and (pointer: fine) { .links a:hover, .link:hover { text-decoration: underline; } }
+
+/* Botón principal: relleno con el color de la app, píldora de 44 px */
+.btn {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 0 22px; border-radius: var(--hig-r-pill);
+  background: var(--hig-accent-fill); color: var(--hig-on-accent); font-weight: 500; font-size: 16px;
+  transition: transform var(--hig-dur-press) var(--hig-ease-out), background-color var(--hig-dur-press) ease, opacity var(--hig-dur-press) ease;
+}
+.btn:active:not(:disabled) { transform: scale(0.96); }
+@media (hover: hover) and (pointer: fine) { .btn:hover:not(:disabled) { background: var(--hig-accent-hover); } }
+.btn:disabled { opacity: 0.4; cursor: default; }
+.btn.ghost-btn { background: var(--hig-fill); color: var(--hig-label); }
+@media (hover: hover) and (pointer: fine) { .btn.ghost-btn:hover:not(:disabled) { background: color-mix(in srgb, var(--hig-label) 14%, transparent); } }
+
+/* Formulario: campos rellenos y redondeados */
+.form { display: grid; gap: 10px; }
+.field { display: block; }
+.field input, .field select, .field textarea {
+  width: 100%; min-height: 44px; border: 1px solid transparent; border-radius: var(--hig-r-md);
+  background: var(--hig-fill-2); color: var(--hig-label); font: 400 16px var(--hig-font);
+  padding: 10px 14px; outline: none;
+  transition: border-color var(--hig-dur-press) ease, box-shadow var(--hig-dur-press) ease, background-color var(--hig-dur-press) ease;
+}
+.field input::placeholder, .field textarea::placeholder { color: var(--hig-label-3); }
+.field input:focus, .field select:focus, .field textarea:focus { background: var(--hig-bg-3); border-color: var(--hig-accent); box-shadow: 0 0 0 4px var(--hig-accent-tint); }
+
+/* Estado vacío: titular grande y discreto */
+.ghost {
+  display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px;
+  font-family: var(--hig-font-display); font-weight: 700; font-size: 28px; line-height: 1.1; letter-spacing: -0.015em;
+  color: var(--hig-label-3); text-align: center;
+}
+.ghost small { font: 400 15px var(--hig-font); color: var(--hig-label-2); letter-spacing: -0.01em; }
+
+/* Barra de progreso: 4 px redondeada, crece con scaleX desde la izquierda */
+.bar { height: 4px; border-radius: 2px; background: var(--hig-fill); position: relative; overflow: hidden; }
+.bar > i { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 2px; background: var(--hig-accent); transition: width var(--hig-dur-move) var(--hig-ease-inout); }
+
+/* Pie: marca discreta */
+.footer-mark { font-family: var(--hig-font-display); font-weight: 700; line-height: 1; letter-spacing: -0.02em; color: var(--hig-fill); }
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-thumb { background: var(--hig-fill); border-radius: 4px; }
